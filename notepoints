@@ -1,0 +1,21 @@
+impoint points:
+Your embedding model and Pinecone index must use the same vector dimension.
+When creating your Pinecone index, its dimension should therefore be 384.
+from dotenv import load_dotenv
+from sentence_transformers import SentenceTransformer
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from pinecone import Pinecone, ServerlessSpec
+#recursive chunking is used from the langchain_text_splitter like this
+
+#why  we doing teh hunking?
+#One important tip: For RAG, don't retrieve the entire PDF just because your model supports 128K tokens. Retrieve only the most relevant chunks. This improves relevance and reduces unnecessary token usage
+#It means the model can process up to 131,072 tokens in its context window.
+#This includes:
+- System prompt
+- User question
+- Retrieved PDF chunks
+- Conversation history
+- Tavily search results
+- Generated response (subject to model limits)
+#uuid it will generte the  chat id in chat router wnat to store the chatid
+#if we wnat to se the sqlite memory we wnat to see means we will install teh excesuation the sqlite viewer

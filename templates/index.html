@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MedGuide AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<main class="app">
+
+    <!-- HEADER -->
+    <header>
+        <div>
+            <h1>✚ MedGuide AI</h1>
+            <p>Medical education • Knowledge base + web research</p>
+        </div>
+
+        <span id="status">Checking...</span>
+    </header>
+
+
+    <!-- MEDICAL DISCLAIMER -->
+    <div class="notice">
+        Educational guidance only. Not a diagnosis.
+        For severe symptoms, contact emergency services.
+    </div>
+
+
+    <!-- CHAT MESSAGES -->
+    <section id="messages" aria-live="polite">
+
+        <article class="bot">
+            Hello! Ask a medical question, upload an image,
+            or use the microphone.
+
+            I'll cite available sources and explain uncertainty.
+        </article>
+
+    </section>
+
+
+    <!-- IMAGE PREVIEW -->
+    <div id="preview" hidden>
+
+        <img
+            id="thumbnail"
+            alt="Selected medical image"
+        >
+
+        <button id="remove" type="button">
+            Remove image ×
+        </button>
+
+    </div>
+
+
+    <!-- CHAT INPUT -->
+    <form id="chatForm">
+
+        <textarea
+            id="message"
+            placeholder="Describe your symptoms or ask a question..."
+            rows="2"
+            required
+            maxlength="4000"
+        ></textarea>
+
+
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+
+            <!-- IMAGE UPLOAD -->
+            <label class="action" for="image">
+                📎 Image
+            </label>
+
+            <input
+                id="image"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                hidden
+            >
+
+
+            <!-- CAMERA -->
+            <button
+                class="action"
+                id="camera"
+                type="button"
+            >
+                📷 Camera
+            </button>
+
+
+            <!-- VOICE INPUT -->
+            <button
+                class="action"
+                id="mic"
+                type="button"
+            >
+                🎤 Voice
+            </button>
+
+
+            <!-- READ ANSWER -->
+            <button
+                class="action"
+                id="listen"
+                type="button"
+            >
+                🔊 Read answer
+            </button>
+
+
+            <!-- SEND -->
+            <button
+                id="send"
+                type="submit"
+            >
+                Send ➜
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <!-- CAMERA PREVIEW -->
+    <section id="cameraSection">
+
+        <video
+            id="video"
+            autoplay
+            playsinline
+            muted
+            hidden
+        ></video>
+
+
+        <!-- CAMERA ACTIONS -->
+        <div id="cameraActions" hidden>
+
+            <button
+                id="snap"
+                type="button"
+            >
+                📸 Capture
+            </button>
+
+            <button
+                id="closeCamera"
+                type="button"
+            >
+                ✖ Close camera
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- IMAGE CAPTURE CANVAS -->
+    <canvas id="canvas" hidden></canvas>
+
+
+    <!-- API AUTHENTICATION -->
+    <details>
+
+        <summary>API access (optional)</summary>
+
+        <input
+            id="token"
+            type="password"
+            placeholder="API_TOKEN from .env"
+            autocomplete="off"
+        >
+
+    </details>
+
+</main>
+
+
+<!-- FRONTEND JAVASCRIPT -->
+<script src="/static/app.js"></script>
+
+</body>
+</html>
